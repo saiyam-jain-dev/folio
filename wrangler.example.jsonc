@@ -1,0 +1,7 @@
+{
+  "name": "folio-notes",
+  "main": "worker.js",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "folio-notes", "database_id": "YOUR_D1_ID" }]
+}
