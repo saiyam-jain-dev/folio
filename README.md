@@ -2,23 +2,11 @@
 
 A personal notebook and a visual introduction to Java backend development. Write on ruled, grid or blank paper. Add pen sketches and images, switch to a mind map, or flip through review cards.
 
-## Learn Java
+## Java notes
 
-Open **Learn Java** in the sidebar. Each of the 28 lessons has an everyday example, a three-step animated walkthrough, a code example, a prediction exercise, a practice task and a reference. Save a lesson as a page to add your own words and drawings. The diagram on that page takes you back to the lesson.
+The first page explains how a Java program starts. Contents links to fourteen chapters, a Java 25 reference and source material. The reader uses static diagrams, tables and annotated excerpts. The separate [Java companion](lab/README.md) contains runnable programs, algorithms and a tested Spring Boot service.
 
-Try lessons 1, 6, 15, 17 and 24 to change a compiled message, redirect an object reference, explore joins, assemble a Spring service or watch a rollback. The interactive models run in the browser. Run real Java and Spring Boot with the [companion project](lab/README.md).
-
-| Lessons | Topic | Check before continuing |
-| --- | --- | --- |
-| 1 to 4 | Values, branches, loops and calls | Trace a small program with pencil and paper. |
-| 5 to 8 | Objects, references, records, interfaces | Predict which object changes. Replace a dependency. |
-| 9 to 12 | Collections, streams, absence, tests | Choose a collection and test the score rule. |
-| 13 to 16 | Maven, HTTP, SQL, JDBC | Follow a request all the way to a row. |
-| 17 to 20 | Spring, scope, Boot, configuration | Construct the objects yourself and explain what Boot adds. |
-| 21 to 24 | MVC, validation, errors, transactions | Explain why a failed second write must undo the first. |
-| 25 to 28 | Testing, ownership, JPA and diagnostics | Build a due-cards endpoint in the lab. |
-
-Try recalling the answer before you show the options. Save a review date, then come back and retrieve it again. The 1, 3, 7, 14 and 30 day intervals are a practical default. Review again schedules ten minutes. Completed reviews and pages sync when connected. Unsubmitted drafts are local. The [IES practice guide](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), [retrieval practice review](https://pubmed.ncbi.nlm.nih.gov/20951630/) and [spacing meta-analysis](https://pubmed.ncbi.nlm.nih.gov/16719566/) informed the lesson design.
+Choose My notebooks to write and sync personal notes. Open Java notes in the notebook sidebar to read again. Private project pages on connected devices come from the personal library. They are excluded from the web bundle and APK.
 
 ## Run locally
 

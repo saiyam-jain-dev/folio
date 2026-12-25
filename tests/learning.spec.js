@@ -1,51 +1,66 @@
 import { test, expect } from '@playwright/test'
 
-test('preview stale compiled text then compile and run the edit', async ({ page: p }) => {
-  await p.goto('/#java/1')
-  await p.getByLabel('Source message').fill('My first app')
-  await p.getByRole('button', { name: 'Run', exact: true }).click()
-  await expect(p.getByText(/Run used the old class/)).toBeVisible()
-  await p.getByRole('button', { name: 'Compile', exact: true }).click()
-  await p.getByRole('button', { name: 'Run', exact: true }).click()
-  await expect(p.getByText('My first app', { exact: true })).toHaveCount(2)
-  await p.getByText('I have a prediction').click()
-  await p.getByRole('button', { name: /The old message/ }).click()
-  await p.getByText('Review in 1 day').click()
-  await p.reload()
-  await expect(p.getByText('1 / 28', { exact: true })).toBeVisible()
+test('the first page opens as notes with no controls or hidden answers', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'How a Java program starts' })).toBeInViewport()
+  await expect(page.locator('button, input, textarea, select, [contenteditable], details')).toHaveCount(
+    0,
+  )
+  await expect(page.getByRole('img', { name: 'The method declaration' })).toBeVisible()
+  await expect(page.locator('#b3 table tbody tr')).toHaveCount(8)
+  await expect(page.locator('#b3 pre, #b11 pre, #b2 pre')).toHaveCount(0)
+  await expect(page.locator('#s32')).toContainText('rollbackFor')
+  await expect(page.locator('#project-1')).toHaveCount(0)
+  await expect(
+    page.locator('article[id^=d]:not(#dispatch):not(#design)').filter({ hasText: 'static ' }),
+  ).toHaveCount(40)
 })
-test('share a reference, write a study page, and return through the diagram on mobile', async ({
-  page: p,
-}) => {
-  await p.setViewportSize({ width: 390, height: 844 })
-  await p.goto('/#java/6')
-  await p.getByText('b.hit()', { exact: true }).click()
-  await expect(p.getByText(/^Object Alevel/)).toContainText('level = 1')
-  await p.getByText('b = other', { exact: true }).click()
-  await p.getByText('b.hit()', { exact: true }).click()
-  await expect(p.getByText(/^Object Blevel/)).toContainText('level = 1')
-  await p.getByLabel('My explanation').fill('Two names can reach one object.')
-  await p.getByText('Save as note').click()
-  await expect(p.getByLabel('Note body')).toContainText('Two names can reach one object.')
-  await p.reload()
-  await expect(p.getByLabel('Note body')).toContainText('Progress b = a;')
-  await p.getByTitle('Reopen interactive lesson').click()
-  await expect(p.getByRole('heading', { name: 'References and shared objects' })).toBeVisible()
+test('contents links reach every chapter and survive reload', async ({ page }) => {
+  await page.goto('/')
+  await page.locator('#b0').getByText('Contents').click()
+  await expect(page.locator('#contents')).toBeInViewport()
+  await page.getByText('JPA, Hibernate and consistency', { exact: true }).click()
+  await expect(page.locator('#s25')).toBeInViewport()
+  await page.reload()
+  await expect(page.locator('#s25')).toBeInViewport()
+  const broken = await page
+    .locator('a[href^="#"]')
+    .evaluateAll((links) =>
+      links
+        .filter((a) => a.hash !== '#notes' && !document.getElementById(a.hash.slice(1)))
+        .map((a) => a.hash),
+    )
+  expect(broken).toEqual([])
 })
-test('walk through all lessons and simulate a rollback', async ({ page: p }) => {
-  const errors = []
-  p.on('pageerror', (e) => errors.push(e.message))
-  await p.goto('/#java/1')
-  for (let i = 1; i <= 28; i++) {
-    await expect(p.getByRole('heading', { level: 1 })).toBeVisible()
-    await p.getByTitle('Next step').click()
-    await expect(p.getByText('STEP 2 OF 3')).toBeVisible()
-    await p.getByTitle('Next lesson', { exact: true }).click()
-  }
-  await p.getByLabel('Review outcome').selectOption('fail')
-  await p.getByText('Run', { exact: true }).click()
-  await expect(p.getByText(/The log insert failed/)).toBeVisible()
-  await p.getByLabel('Project file').selectOption({ label: 'ApiTest.java' })
-  await expect(p.getByText(/failedLogInsertRollsBackLevelChange/)).toBeVisible()
-  expect(errors).toEqual([])
+test('a written notebook remains separate from the reader', async ({ page }) => {
+  await page.goto('/')
+  await page.getByText('My notebooks').click()
+  await expect(page.getByLabel('Note title')).toHaveValue('Neural Networks')
+  await page.getByRole('button', { name: 'Java notes' }).click()
+  await expect(page.locator('#b0')).toBeInViewport()
+})
+test('on a phone the text, diagrams and tables fit without horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('/#b10')
+  await expect(page.getByText('Mutation and reassignment')).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360)
+  expect(
+    await page
+      .locator('pre,table,figure')
+      .evaluateAll((nodes) =>
+        nodes.filter((el) => el.scrollWidth > el.clientWidth + 1).map((el) => el.closest('article').id),
+      ),
+  ).toEqual([])
+})
+test('each topic fits a printed page', async ({ page }) => {
+  await page.emulateMedia({ media: 'print' })
+  await page.goto('/')
+  await page.locator('#b0').waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  expect(
+    await page
+      .locator('article')
+      .evaluateAll((pages) => pages.filter((p) => p.offsetHeight > 1187).map((p) => p.id)),
+  ).toEqual([])
 })

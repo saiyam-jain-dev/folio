@@ -36,8 +36,9 @@ import { Dialog } from './Dialogs'
 import { Editor } from './Editor'
 import { Study } from './Study'
 import './style.css'
-import { Course } from './Course.jsx'
+import { Book } from './Book.jsx'
 import './panels.css'
+
 const narrow = () => matchMedia('(max-width: 920px)').matches
 const modes = [
   ['write', 'Write', PenLine],
@@ -45,15 +46,12 @@ const modes = [
   ['cards', 'Flashcards', Layers],
 ]
 function App() {
-  const [learning, learn] = useState(location.hash.startsWith('#java'))
-  const lessonParam = location.hash.match(/^#java\/(\d+)$/)
-  const initial = lessonParam
-    ? Math.max(0, Math.min(28, Number(lessonParam[1]) - 1))
-    : Math.min(28, Math.max(0, parseInt(localStorage.getItem('java-index'), 10) || 0))
-  function leave() {
-    learn(false)
-    history.replaceState(null, '', location.pathname)
-  }
+  const [learning, learn] = useState(location.hash !== '#notes')
+  useEffect(() => {
+    const changePage = () => learn(location.hash !== '#notes')
+    window.addEventListener('hashchange', changePage)
+    return () => window.removeEventListener('hashchange', changePage)
+  }, [])
   const { rows, status, connected } = useLibrary()
   const books = rows.filter((r) => r.type === 'book')
   const notes = rows.filter((r) => r.type === 'note')
@@ -76,10 +74,6 @@ function App() {
   }
   const reveal = (key) => expand((old) => ({ ...old, [key]: true }))
   function select(item) {
-    if (learning) {
-      leave()
-      toggle(!narrow())
-    }
     choose(item.id)
     localStorage.setItem('folio-current', item.id)
     reveal(item.book)
@@ -137,15 +131,7 @@ function App() {
     a.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
-  if (learning)
-    return (
-      <>
-        <Course {...{ leave, select, open, initial }} />
-        {dialog && (
-          <Dialog key={dialog.kind} {...{ dialog, open, notes, books, select, change, reveal }} />
-        )}
-      </>
-    )
+  if (learning) return <Book rows={rows} />
   const synced = ['Synced', 'Saved locally'].includes(status)
   return (
     <div className={'app ' + (focus ? 'focus ' : '') + (shown ? 'show' : '')}>
@@ -191,7 +177,7 @@ function App() {
                 }}
               >
                 <BookOpen />
-                Learn Java <ChevronRight />
+                Java notes <ChevronRight />
               </button>
             </nav>
             <div className="section-heading">

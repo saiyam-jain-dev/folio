@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 test.beforeEach(async ({ page }) => {
-  await page.goto('/')
+  await page.goto('/#notes')
   await expect(page.getByLabel('Note title')).toHaveValue('Neural Networks')
 })
 test('write a new note, revisit it, search by content and restore it from trash', async ({

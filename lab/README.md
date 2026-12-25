@@ -4,7 +4,7 @@ Each card has a number, a prompt and a level. A correct answer increases the lev
 
 ## 1. Start with no framework
 
-Use JDK 21 or 25. Open a terminal in this directory and run these commands.
+Use JDK 25. Start with `java Launch.java red "dark blue"`. Run `java Compact.java red "dark blue"` to compare the entry points. Both should print two arguments. For coding interviews run `java Algorithms.java` to exercise 40 Java solutions. Read the numbered prompts, cover the method bodies and implement one at a time. Open a terminal in this directory and run these commands.
 
 ```sh
 java -version

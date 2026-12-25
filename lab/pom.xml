@@ -9,7 +9,7 @@
   <groupId>learn</groupId>
   <artifactId>recall</artifactId>
   <version>1.0.0</version>
-  <properties><java.version>21</java.version></properties>
+  <properties><java.version>25</java.version></properties>
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>

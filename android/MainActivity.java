@@ -25,7 +25,7 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " FolioAndroid/1.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " FolioAndroid/2.0");
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 if (request.isForMainFrame() && HOME.equals(request.getUrl().toString())) {
@@ -40,6 +40,7 @@ public final class MainActivity extends Activity {
 
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
+                if (uri.toString().startsWith(HOME+"#")) return false;
                 if (uri.toString().equals("folio:print")) {
                     PrintManager pm = (PrintManager)getSystemService(PRINT_SERVICE);
                     pm.print("Folio", web.createPrintDocumentAdapter("Folio"), null);
@@ -73,7 +74,9 @@ public final class MainActivity extends Activity {
     }
     @Override public void onBackPressed() {
         web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open] button[title=Close],.dismiss,.veil'); if(d){d.click();return true}return false})()", value -> {
-            if (!"true".equals(value)) moveTaskToBack(true);
+            if ("true".equals(value)) return;
+            if (web.canGoBack()) web.goBack();
+            else moveTaskToBack(true);
         });
     }
 }

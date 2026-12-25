@@ -1,0 +1,420 @@
+.javaBook {
+  background: #f4f4fb radial-gradient(#dfdfee 0.8px, transparent 1px) 0 0/18px 18px;
+  padding: 0 18px 40px;
+  min-height: 100vh;
+  color: #24243e;
+  --pen: #6842cb;
+  --rule: #e3eafd;
+}
+.javaBook a {
+  color: var(--pen);
+  text-decoration: none;
+}
+.javaBook a:hover {
+  text-decoration: underline;
+}
+.bookTop,
+.leaf {
+  max-width: 872px;
+  margin: auto;
+}
+.bookTop,
+.folioLine,
+.chapters a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.bookTop {
+  padding: 21px 4px;
+  font-weight: 600;
+}
+.bookTop strong {
+  font-size: 18px;
+}
+.bookTop span {
+  color: #bdb4dc;
+  padding: 0 8px;
+}
+.leaf {
+  position: relative;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 14px #3829720a,
+    0 0 0 1px #dbdced;
+  background:
+    linear-gradient(90deg, transparent 64px, #ffccd5 64px 65px, transparent 65px),
+    repeating-linear-gradient(white 0 32px, var(--rule) 32px 33px);
+  padding: 30px 58px 39px 96px;
+  margin-bottom: 30px;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  scroll-margin: 14px;
+}
+.leaf:before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  bottom: 0;
+  width: 32px;
+  background: radial-gradient(circle at center, #efeff6 5px, #cfd1dd 6px, transparent 7px) 0 0/32px 102px;
+}
+.folioLine,
+.bookRef {
+  font: 600 13px/1.4 DM;
+  color: #686384;
+}
+.folioLine {
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.folioLine span:nth-child(2) {
+  flex: 1;
+  text-align: center;
+}
+.javaCup {
+  width: 20%;
+  float: right;
+  margin: -7px -2px 4px 17px;
+}
+.leaf h1,
+.leaf h2,
+.leaf figcaption,
+.leaf .intro,
+.trace,
+.inknote {
+  font-family: Hand, 'Segoe Print', cursive;
+}
+.leaf h1 {
+  font-size: 48px;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+  text-wrap: balance;
+}
+.leaf h1:after {
+  content: '';
+  display: block;
+  width: 38%;
+  height: 6px;
+  background: #966cf2;
+  border-radius: 100% 0;
+  transform: rotate(-1deg);
+  margin-top: 6px;
+}
+.leaf .intro {
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.23;
+}
+.leaf h2,
+.leaf figcaption {
+  font-size: 31px;
+  line-height: 1.1;
+  color: var(--pen);
+  margin: 23px 0 10px;
+  font-weight: 700;
+}
+.leaf pre {
+  clear: both;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f5f3ffed;
+  border-left: 3px solid #a88ceb;
+  padding: 16px 19px;
+  margin: 22px 0 16px;
+  font:
+    500 16px/1.52 Consolas,
+    'Courier New',
+    monospace;
+  tab-size: 3;
+  border-radius: 2px 8px 8px 2px;
+}
+.leaf .terminal {
+  background: #effbf7ee;
+  border-color: #5bc2a2;
+  margin-top: 12px;
+}
+.leaf .keyword {
+  color: #6e38b9;
+  font-weight: 600;
+}
+.leaf .literal,
+.leaf .terminal strong {
+  color: #086856;
+}
+.leaf .remark {
+  color: #546784;
+}
+.leaf .digit {
+  color: #9e4619;
+}
+.leaf figure {
+  clear: both;
+  margin: 0;
+}
+.leaf figure svg {
+  display: block;
+  width: 100%;
+  margin: auto;
+  max-width: 650px;
+}
+.leaf figure text {
+  fill: #292541;
+  font: 600 24px Hand;
+  text-anchor: middle;
+}
+.leaf figure .sig {
+  font:
+    600 24px Consolas,
+    monospace;
+}
+.trace {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  margin: 25px 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.06;
+  text-align: center;
+}
+.trace span {
+  flex: 1;
+  white-space: pre-line;
+  padding: 6px;
+  background: linear-gradient(177deg, transparent 12%, #c9e9ff 13% 88%, transparent 89%);
+}
+.trace span:nth-of-type(2) {
+  background-image: linear-gradient(182deg, transparent 10%, #e5d8ff 11% 88%, transparent 89%);
+}
+.trace span:last-child {
+  background-image: linear-gradient(178deg, transparent 9%, #b8f1d9 10% 88%, transparent 89%);
+}
+.trace svg {
+  width: 40px;
+  flex: none;
+}
+.leaf table {
+  width: 100%;
+  margin: 24px 0;
+  border-collapse: collapse;
+  background: #fffffff0;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+}
+.leaf th,
+.leaf td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e1dff1;
+}
+.leaf th {
+  color: #41306a;
+  font-weight: 650;
+}
+.leaf thead th {
+  background: #e9e1ff;
+}
+.leaf tbody tr:nth-child(even) {
+  background: #f7f8ff;
+}
+.leaf .inknote {
+  font-size: 23px;
+  font-weight: 550;
+  line-height: 1.2;
+  border-left: 4px solid #f4ce66;
+  background: #fff8ddea;
+  padding: 10px 16px;
+  margin-top: 20px;
+}
+.leaf code {
+  font:
+    16px Consolas,
+    monospace;
+}
+.bookRef {
+  margin-top: 24px;
+  text-align: right;
+}
+.bookRef a {
+  color: #625c7e;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chapters {
+  margin: 20px 0;
+}
+.chapters a {
+  font-size: 17px;
+  border-bottom: 1px solid #e3e1ed;
+  gap: 12px;
+  font-weight: 600;
+  padding: 7px 4px;
+  background: #ffffffd9;
+}
+.chapters a small {
+  min-width: 84px;
+  color: #726888;
+}
+.chapters a span {
+  flex: 1;
+}
+.chapters a b {
+  color: #413d5c;
+}
+@media screen and (max-width: 700px) {
+  .javaBook {
+    padding: 0 6px 25px;
+  }
+  .bookTop {
+    padding: 14px 10px;
+    font-size: 14px;
+  }
+  .leaf {
+    font-size: 16px;
+    line-height: 1.55;
+    background:
+      linear-gradient(90deg, transparent 12px, #ffd2d9 12px 13px, transparent 13px),
+      repeating-linear-gradient(white 0 27px, var(--rule) 27px 28px);
+    padding: 19px 15px 25px 24px;
+    margin-bottom: 14px;
+    border-radius: 6px;
+    scroll-margin: 4px;
+  }
+  .leaf:before {
+    display: none;
+  }
+  .folioLine {
+    font-size: 11px;
+    gap: 6px;
+  }
+  .leaf h1 {
+    font-size: 36px;
+    margin-bottom: 17px;
+  }
+  .leaf .intro {
+    font-size: 22px;
+  }
+  .leaf h2,
+  .leaf figcaption {
+    font-size: 26px;
+  }
+  .leaf pre {
+    font-size: 13px;
+    line-height: 1.45;
+    padding: 12px 9px;
+    margin: 18px 0 13px;
+  }
+  .leaf .inknote {
+    font-size: 21px;
+  }
+  .leaf table {
+    font-size: 13px;
+  }
+  .leaf th,
+  .leaf td {
+    padding: 7px 4px;
+  }
+  .leaf table:has(th:nth-child(5)) {
+    font-size: 11px;
+  }
+  .leaf figure text {
+    font-size: 26px;
+  }
+  .trace {
+    font-size: 19px;
+    gap: 3px;
+  }
+  .trace svg {
+    width: 20px;
+  }
+  .trace span {
+    padding: 4px 0;
+  }
+  .chapters a {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .chapters a small {
+    min-width: 62px;
+  }
+}
+@page javaPage {
+  size: 840px 1188px;
+  margin: 0;
+}
+@media print {
+  .javaBook {
+    page: javaPage;
+    padding: 0;
+    background: white;
+    print-color-adjust: exact;
+  }
+  .bookTop {
+    display: none;
+  }
+  .leaf {
+    break-before: page;
+    margin: 0;
+    width: 840px;
+    min-height: 1187px;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 46px 54px 38px 94px;
+    font-size: 19px;
+  }
+  .leafBody {
+    break-inside: avoid;
+  }
+  .leaf {
+    background:
+      linear-gradient(90deg, transparent 64px, #ffccd5 64px 65px, transparent 65px),
+      linear-gradient(to bottom, white 32px, #e3eafd 32px) 0 0/100% 33px;
+  }
+  .leaf .intro {
+    font-size: 28px;
+  }
+  .leaf pre {
+    font-size: 17px;
+  }
+  .leaf.medium pre {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .leaf:has(figure) {
+    padding-top: 30px;
+    padding-bottom: 24px;
+  }
+  .leaf:has(.inknote):not(.opening):not(.contents) .inknote {
+    font-size: 21px;
+    margin-top: 15px;
+  }
+  .leaf.long pre {
+    font-size: 15px;
+    line-height: 1.26;
+  }
+  .leaf.long .intro {
+    font-size: 24px;
+  }
+  .leaf.long h1 {
+    font-size: 41px;
+  }
+  .leaf.long .trace {
+    font-size: 22px;
+    margin: 14px 0;
+  }
+  .leaf.long h2 {
+    font-size: 28px;
+    margin-top: 18px;
+  }
+  .leaf.long {
+    font-size: 17px;
+  }
+  .chapters a {
+    padding: 6px;
+  }
+}
