@@ -68,6 +68,11 @@ function Index({ sections }) {
           thread safety, SQL, transactions and API design. Keep the release changes for a second pass.
         </p>
         <div className="chapters">
+          <a href="#interviews">
+            <small>Index</small>
+            <span>30 interview topics in depth</span>
+            <b>3</b>
+          </a>
           {sections.map(({ name, day, topics }) => (
             <a key={name} href={'#' + topics[0].id}>
               <small>{day}</small>
@@ -80,6 +85,35 @@ function Index({ sections }) {
           Code excerpts show the relevant lines. Imports, enclosing classes and application-specific
           dependencies are omitted where they do not affect the result.
         </p>
+      </div>
+    </article>
+  )
+}
+function InterviewIndex({ sections }) {
+  return (
+    <article id="interviews" className="leaf">
+      <div className="leafBody">
+        <div className="folioLine">
+          <a href="#contents">Contents</a>
+          <span>Interview topics</span>
+          <span>03</span>
+        </div>
+        <h1>30 interview topics in depth</h1>
+        <p>
+          Start with safe publication, virtual threads, bean creation, transaction rollback and
+          configuration. Each page follows one piece of code through to its outcome.
+        </p>
+        <div className="focusList">
+          {sections
+            .flatMap((c) => c.topics)
+            .filter((t) => t.paths)
+            .map((t) => (
+              <a key={t.id} href={'#' + t.id}>
+                <b>{t.num}</b>
+                <span>{t.title}</span>
+              </a>
+            ))}
+        </div>
       </div>
     </article>
   )
@@ -184,7 +218,12 @@ export const Book = React.memo(function Book({ rows }) {
         c.topics.map((t) => (
           <React.Fragment key={t.id}>
             <Page chapter={c} topic={t} />
-            {t.id === 'b0' && <Index sections={sections} />}
+            {t.id === 'b0' && (
+              <>
+                <Index sections={sections} />
+                <InterviewIndex sections={sections} />
+              </>
+            )}
           </React.Fragment>
         )),
       )}

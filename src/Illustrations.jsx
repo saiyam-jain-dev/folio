@@ -94,6 +94,166 @@ export function Pens() {
   )
 }
 const art = {
+  scoped: [
+    'The outer binding survives the nested call',
+    164,
+    <>
+      <rect x="15" y="9" width="495" height="142" rx="20" fill="#e6f3ff" stroke={ink} strokeWidth="2" />
+      <text x="263" y="43">
+        Outer binding A
+      </text>
+      <Box x={37} y={73} w={90}>
+        A
+      </Box>
+      <Arrow d="M134 98h47" />
+      <Box x={192} y={62} h={69} w={140} color={lilac}>
+        Inner B
+      </Box>
+      <Arrow d="M340 98h47" />
+      <Box x={397} y={73} w={90}>
+        A
+      </Box>
+      <Arrow d="M518 98h34" />
+      <text x="593" y="60">
+        Bound?
+      </text>
+      <text x="595" y="104">
+        false
+      </text>
+    </>,
+  ],
+  poolwait: [
+    'Pool capacity 2, free connections 0',
+    183,
+    <>
+      <Box x={8} y={11} w={136}>
+        Request A
+      </Box>
+      <Box x={8} y={119} w={136}>
+        Request B
+      </Box>
+      <Arrow d="M152 36h74" />
+      <Arrow d="M152 143h74" />
+      <rect x="237" y="3" width="167" height="175" rx="12" fill="#fff8da" stroke={ink} strokeWidth="2" />
+      <Box x={248} y={13} color={gold}>
+        C1 held
+      </Box>
+      <Box x={248} y={116} color={gold}>
+        C2 held
+      </Box>
+      <text x="320" y="97">
+        pool full
+      </text>
+      <Arrow d="M416 36 Q490 36 505 65" />
+      <Arrow d="M416 146 Q490 146 505 116" />
+      <Box x={464} y={67} w={169} color={pink}>
+        both waiting
+      </Box>
+    </>,
+  ],
+  retries: [
+    'Worst case with three full 300 ms attempts',
+    142,
+    <>
+      {[0, 1, 2].map((i) => (
+        <g key={i} transform={`translate(${20 + i * 218},0)`}>
+          <Box x={0} y={35} w={163} color={i === 2 ? pink : blue}>
+            Attempt {i + 1}
+          </Box>
+          <text x="82" y="64" transform="translate(0,49)">
+            300 ms
+          </text>
+          {i < 2 && (
+            <>
+              <path d="M164 58h52" stroke={violet} strokeWidth="5" strokeDasharray="5 4" />
+              <text x="191" y="25">
+                100 ms
+              </text>
+            </>
+          )}
+        </g>
+      ))}
+    </>,
+  ],
+  publish: [
+    'The volatile write links the two threads',
+    163,
+    <>
+      <text x="70" y="45">
+        Writer
+      </text>
+      <text x="70" y="135">
+        Reader
+      </text>
+      <Box x={144} y={12} w={168}>
+        count = 42
+      </Box>
+      <Arrow d="M321 36h97" />
+      <Box x={430} y={12} w={190} color={lilac}>
+        ready = true
+      </Box>
+      <Arrow d="M515 68 C506 92 229 68 229 98" />
+      <Box x={144} y={106} w={168} color={lilac}>
+        reads true
+      </Box>
+      <Arrow d="M321 130h97" />
+      <Box x={430} y={106} w={190} color={green}>
+        reads 42
+      </Box>
+    </>,
+  ],
+  scopefail: [
+    'Failure cancels the unfinished sibling',
+    164,
+    <>
+      <Box x={5} y={58} w={117}>
+        fork
+      </Box>
+      <Arrow d="M131 78 Q161 36 202 36" />
+      <Arrow d="M131 87 Q161 130 202 130" />
+      <Box x={212} y={8} w={178} color={pink}>
+        rows failed
+      </Box>
+      <Box x={212} y={106} w={178} color={gold}>
+        user waiting
+      </Box>
+      <Arrow d="M402 32h56" />
+      <Arrow d="M402 131h56" />
+      <Box x={468} y={8} w={166} color={pink}>
+        join throws
+      </Box>
+      <Box x={468} y={106} w={166} color={gold}>
+        interrupt
+      </Box>
+      <Arrow d="M305 63v34" />
+    </>,
+  ],
+  override: [
+    'Higher precedence wins for this one property',
+    160,
+    <>
+      {['Packaged   20', 'Profile   40', 'Environment   60', 'Command line   80'].map((s, i) => (
+        <g key={s}>
+          <rect
+            x={12 + i * 44}
+            y={120 - i * 38}
+            width={290}
+            height={35}
+            rx={6}
+            fill={[blue, lilac, gold, green][i]}
+            stroke={ink}
+          />
+          <text x={157 + i * 44} y={144 - i * 38}>
+            {s}
+          </text>
+        </g>
+      ))}
+      <Arrow d="M464 131 Q533 50 447 23" />
+      <text x="565" y="80">
+        wins
+      </text>
+    </>,
+  ],
   b0: [
     'The method declaration',
     174,
@@ -420,10 +580,34 @@ const art = {
   ],
 }
 export function Figure({ topic }) {
+  if (topic.paths && !art[topic.id])
+    return (
+      <figure className="comparison">
+        <figcaption>{topic.caption}</figcaption>
+        <svg
+          viewBox="0 0 640 138"
+          role="img"
+          aria-label={topic.paths.map((row) => row.join(' → ')).join('. ')}
+        >
+          {topic.paths.map((row, r) => (
+            <g key={r} transform={`translate(4,${r * 68 + 7})`}>
+              {row.map((label, i) => (
+                <React.Fragment key={i}>
+                  {i > 0 && <Arrow d={`M${i * 222 - 29} 26h22`} />}
+                  <Box x={i * 222} y={0} h={52} w={188} color={[blue, lilac, r ? gold : green][i]}>
+                    {label}
+                  </Box>
+                </React.Fragment>
+              ))}
+            </g>
+          ))}
+        </svg>
+      </figure>
+    )
   const f = art[topic.id]
   if (f)
     return (
-      <figure>
+      <figure className={topic.paths ? 'comparison custom' : undefined}>
         <figcaption>{f[0]}</figcaption>
         <svg viewBox={'0 0 640 ' + f[1]} role="img" aria-label={f[0]}>
           {f[2]}

@@ -25,7 +25,7 @@ public final class MainActivity extends Activity {
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
-        settings.setUserAgentString(settings.getUserAgentString() + " FolioAndroid/2.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " FolioAndroid/2.1");
         web.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 if (request.isForMainFrame() && HOME.equals(request.getUrl().toString())) {

@@ -53,6 +53,19 @@ test('on a phone the text, diagrams and tables fit without horizontal scrolling'
       ),
   ).toEqual([])
 })
+test('the interview index links to illustrated explanations with visible outcomes', async ({ page }) => {
+  await page.goto('/#contents')
+  await page.getByText('30 interview topics in depth', { exact: true }).first().click()
+  const links = page.locator('#interviews a[href]:not([href="#contents"])')
+  await expect(links).toHaveCount(30)
+  for (const id of await links.evaluateAll((items) => items.map((a) => a.hash))) {
+    await expect(page.locator(id).locator('figure svg')).toBeVisible()
+    await expect(page.locator(id).locator('pre')).toBeVisible()
+  }
+  await page.getByRole('link', { name: /Why a caught exception/ }).click()
+  await expect(page.locator('#rollback')).toBeInViewport()
+  await expect(page.locator('#rollback')).toContainText('UnexpectedRollbackException')
+})
 test('each topic fits a printed page', async ({ page }) => {
   await page.emulateMedia({ media: 'print' })
   await page.goto('/')

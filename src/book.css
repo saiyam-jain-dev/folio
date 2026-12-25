@@ -343,6 +343,53 @@
     min-width: 62px;
   }
 }
+.leaf .comparison svg text {
+  font-size: 25px;
+}
+@media screen and (max-width: 520px) {
+  .leaf .comparison svg {
+    width: 100%;
+  }
+  .leaf .comparison svg text {
+    font-size: 26px;
+  }
+}
+@media print {
+  .leaf:has(.comparison) {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .leaf:has(.comparison) .intro {
+    font-size: 25px;
+  }
+  .leaf:has(.comparison) pre {
+    font-size: 16px;
+    line-height: 1.38;
+  }
+}
+.focusList {
+  columns: 2;
+  column-gap: 26px;
+  margin-top: 22px;
+  font: 600 16px/1.28 DM;
+}
+.focusList a {
+  break-inside: avoid;
+  display: flex;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid #ddd9ef;
+}
+.focusList b {
+  color: #686384;
+  flex: 0 0 35px;
+  white-space: nowrap;
+}
+@media screen and (max-width: 660px) {
+  .focusList {
+    columns: 1;
+  }
+}
 @page javaPage {
   size: 840px 1188px;
   margin: 0;
